@@ -27,3 +27,35 @@ table , td, th{
 .deleteB:hover{
     background-color: darkred;
 }
+
+button{
+    color: white;
+    background-color: blue;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.pre{
+    margin-left: 100px;
+}
+.next{
+    margin-left: 340px;
+}
+
+.search{
+    color: black;
+    background-color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.input{
+    margin-left: 200px;
+}
+.search{
+    margin-left: 15px;
+}

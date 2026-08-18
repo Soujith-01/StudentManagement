@@ -14,9 +14,10 @@ function Login(){
    async function submit(){
           try{
             const response=  await  axios.post(`http://localhost:8080/login`,loginUser)
+            console.log("Login response:", loginUser.email);
             alert("User Login Success..");
+            localStorage.setItem("student",JSON.stringify(loginUser.email));
             navigate("/home")
-            localStorage.setItem("student",JSON.stringify(response));
           }catch(err){
             alert("Email or Password Incorrect....");
           }

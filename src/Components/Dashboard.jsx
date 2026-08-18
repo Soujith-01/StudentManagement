@@ -1,13 +1,22 @@
 import { useState } from "react";
 import axios from "axios";
+import { useEffect } from "react";
 function Dashboard(){
 
 
 const [users,setUsers]=useState([]);
-const user  = JSON.parse(localStorage.getItem("student"))
+const [page,setPage] = useState(0);
+const [totalPages, setTotalPages] = useState(0);
+const [isLoaded, setIsLoaded] = useState(false);
+const [search, setSearch] = useState("");
+const student = JSON.parse(localStorage.getItem("student"));
+
+
+
   async  function getAllUsers(){
-     const response=  await axios.get(`http://localhost:8080/get`)
-     setUsers(response.data)
+     const response=  await axios.get(`http://localhost:8080/get?page=${page}&size=1`)
+     setUsers(response.data.content)
+     setTotalPages(response.data.totalPages);   
     }
    async function deleteUsera(id){
        window.confirm("Are you Sure You Want To Delete?")
@@ -29,11 +38,40 @@ const user  = JSON.parse(localStorage.getItem("student"))
     alert("User Updated Success")
     getAllUsers();
    }
+   async function searchUser() {
+    const response = await axios.get(
+        `http://localhost:8080/search?name=${search}`
+    );
+    setUsers(response.data);
+}
+
+   function prePage() {
+    if (page > 0) {
+        const newPage = page - 1;
+        setPage(newPage);
+        
+    }
+}
+function nextPage() {
+    if (page < totalPages - 1) {
+        const newPage = page + 1;
+        setPage(newPage);
+        
+    }
+}
+useEffect(() => { 
+   if(isLoaded)
+      getAllUsers();
+}, [page]);
     return (
       <>
-         <h1>WELCOME {user.email} </h1>
-
-         <button onClick={getAllUsers} className="updateB">GetUsers</button>
+         <h1>WELCOME {student || "Student"} </h1>
+         <button onClick={()=>{
+            setIsLoaded(true);
+            getAllUsers();
+         }} className="updateB">GetUsers</button>
+         <input type="text"  className="input" placeholder="Search Username " value={search} onChange={(e) => setSearch(e.target.value)}/>
+         <button className="search">search</button>
 
          <table>
               <thead>
@@ -46,7 +84,7 @@ const user  = JSON.parse(localStorage.getItem("student"))
               </thead>
               <tbody>
                  {users.map((user)=>(
-                    <tr>
+                    <tr key={user.id}>
                          <td>{user.id}</td>
                          <td>{user.name}</td>
                          <td>{user.email}</td>
@@ -56,6 +94,9 @@ const user  = JSON.parse(localStorage.getItem("student"))
                  ))}
               </tbody>
          </table>
+         <button onClick={prePage} className="pre">Pre-</button>
+         <span>Page {page } of {totalPages}</span>
+         <button onClick={nextPage} className="next">Next+</button>
       
       </>
     )
