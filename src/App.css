@@ -1,0 +1,29 @@
+table , td, th{
+    border: 2px solid black;
+    border-collapse: collapse;
+    margin-left: 100px;
+}
+
+
+.updateB{
+    color: white;
+    background-color: blue;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+.updateB:hover{
+    background-color: darkblue;
+}
+.deleteB{
+    color: white;
+    background-color: red;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+.deleteB:hover{
+    background-color: darkred;
+}
